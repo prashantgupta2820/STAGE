@@ -1,0 +1,254 @@
+{
+  "entities": {
+    "ArtistProfile": {
+      "title": "ArtistProfile",
+      "description": "Public campus artist portfolio profile without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the artist." },
+        "handle": { "type": "string", "description": "Unique-style campus handle." },
+        "displayName": { "type": "string", "description": "Display name." },
+        "university": { "type": "string", "description": "University or department name." },
+        "discipline": { "type": "string", "description": "Primary artistic discipline." },
+        "bio": { "type": "string", "description": "Short artist bio." },
+        "avatarKey": { "type": "string", "description": "Avatar drawable key or compact image URI." },
+        "openForCommissions": { "type": "boolean", "description": "Whether artist accepts commissions." },
+        "startingPriceUsd": { "type": "integer", "description": "Starting commission price in USD." },
+        "commissionSummary": { "type": "string", "description": "Summary of offered commission services." },
+        "visibility": { "type": "string", "enum": ["campus"], "description": "Directory visibility scope." },
+        "followersCount": { "type": "integer", "description": "Follower count." },
+        "followingCount": { "type": "integer", "description": "Following count." },
+        "postsCount": { "type": "integer", "description": "Published post count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": [
+        "userId",
+        "handle",
+        "displayName",
+        "university",
+        "discipline",
+        "bio",
+        "avatarKey",
+        "openForCommissions",
+        "startingPriceUsd",
+        "commissionSummary",
+        "visibility",
+        "followersCount",
+        "followingCount",
+        "postsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateAccount": {
+      "title": "PrivateAccount",
+      "description": "Owner-only PII record storing Gmail address.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt", "updatedAt"]
+    },
+    "FollowingEdge": {
+      "title": "FollowingEdge",
+      "description": "Artist followed by the user.",
+      "type": "object",
+      "properties": {
+        "artistId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["artistId", "createdAt"]
+    },
+    "PortfolioPost": {
+      "title": "PortfolioPost",
+      "description": "Artwork or music track published to the Stage campus feed.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorDiscipline": { "type": "string" },
+        "authorAvatarKey": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["ARTWORK", "MUSIC"] },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "discipline": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "audioTrackKey": { "type": "string" },
+        "audioDurationSec": { "type": "integer" },
+        "commissionOpen": { "type": "boolean" },
+        "commissionPriceUsd": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["campus"] },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorHandle",
+        "authorDiscipline",
+        "authorAvatarKey",
+        "mediaType",
+        "title",
+        "caption",
+        "discipline",
+        "artworkKey",
+        "audioTrackKey",
+        "audioDurationSec",
+        "commissionOpen",
+        "commissionPriceUsd",
+        "visibility",
+        "likesCount",
+        "commentsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "User like on a post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "User comment on a post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "postId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "postId", "text", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging thread between two Stage users.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "participantHandles": { "type": "object" },
+        "lastMessage": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "hasActiveCommission": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "participantIds",
+        "participantNames",
+        "participantHandles",
+        "lastMessage",
+        "lastSenderId",
+        "hasActiveCommission",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Individual direct message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "COMMISSION_REQUEST", "COMMISSION_UPDATE"] },
+        "commissionId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "senderId", "senderName", "text", "messageType", "createdAt"]
+    },
+    "CommissionOrder": {
+      "title": "CommissionOrder",
+      "description": "Commission order placed by a client to an artist.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "title": { "type": "string" },
+        "brief": { "type": "string" },
+        "discipline": { "type": "string" },
+        "budgetUsd": { "type": "integer" },
+        "deadlineLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["REQUESTED", "ACCEPTED", "IN_PROGRESS", "COMPLETED", "DECLINED"] },
+        "conversationId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "clientId",
+        "clientName",
+        "artistId",
+        "artistName",
+        "participantIds",
+        "title",
+        "brief",
+        "discipline",
+        "budgetUsd",
+        "deadlineLabel",
+        "status",
+        "conversationId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/artists/{userId}": {
+      "schema": { "$ref": "#/entities/ArtistProfile" },
+      "description": "Public campus artist profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateAccount" },
+      "description": "Private PII account info isolated to the owning user."
+    },
+    "/users/{userId}/following/{artistId}": {
+      "schema": { "$ref": "#/entities/FollowingEdge" },
+      "description": "Artists followed by userId."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/PortfolioPost" },
+      "description": "Artwork and music tracks shared on Stage."
+    },
+    "/users/{userId}/likedPosts/{postId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Posts liked by userId."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on a post."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct messaging threads."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Messages within a conversation."
+    },
+    "/commissions/{commissionId}": {
+      "schema": { "$ref": "#/entities/CommissionOrder" },
+      "description": "Commission work orders between clients and artists."
+    }
+  }
+}

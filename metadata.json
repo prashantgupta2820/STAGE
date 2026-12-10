@@ -1,0 +1,6 @@
+{
+  "name": "Stage",
+  "description": "University artist portfolio, social feed, music & artwork showcase, and commission marketplace with Google Sign-In and AI feedback assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
