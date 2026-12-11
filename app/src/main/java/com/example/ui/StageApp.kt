@@ -86,6 +86,7 @@ import com.example.ui.screens.PreLoginLandingScreen
 import com.example.ui.screens.ProfileOnboardingScreen
 import com.example.ui.screens.StageAiSheet
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -107,6 +108,19 @@ fun StageApp() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val credentialManager = remember(context) { CredentialManager.create(context) }
+
+    val firebaseReady = remember(context) {
+        if (FirebaseApp.getApps(context).isNotEmpty()) {
+            true
+        } else {
+            runCatching { FirebaseApp.initializeApp(context) != null }.getOrDefault(false)
+        }
+    }
+
+    if (!firebaseReady) {
+        PreLoginLandingScreen(onAuthSuccess = {})
+        return
+    }
 
     val auth = Firebase.auth
     val currentUser by auth.authStateFlow().collectAsStateWithLifecycle(initialValue = auth.currentUser)
