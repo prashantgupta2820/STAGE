@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage — Campus Artist Portfolio &amp; Commissions</title>
+  <meta name="description" content="Stage is the university creator portfolio, music showcase, and commission studio for artists, musicians, dancers, and makers. Download Stage for Android." />
+  <link rel="icon" type="image/jpeg" href="site-images/ic_stage_logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-soft: #f2f2f5;
+      --ink: #111113;
+      --ink-muted: #5a5a64;
+      --hairline: rgba(17, 17, 19, 0.08);
+      --gold: #c5a059;
+      --azure: #0071e3;
+      --azure-hover: #0077ed;
+      --dark-bg: #0c0c0f;
+      --dark-card: #16161b;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .serif-accent {
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    /* Sticky Frosted Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 250, 250, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--hairline);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.25s var(--ease-out), background-color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(17, 17, 19, 0.14);
+    }
+
+    .btn-primary:hover {
+      background: #232328;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(17, 17, 19, 0.2);
+    }
+
+    .btn-azure {
+      background: var(--azure);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(0, 113, 227, 0.25);
+    }
+
+    .btn-azure:hover {
+      background: var(--azure-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--hairline);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 0.86rem;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 68px 0 88px;
+      position: relative;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      height: 440px;
+      background: radial-gradient(circle, rgba(197, 160, 89, 0.14) 0%, rgba(0, 113, 227, 0.06) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+      animation: heroEnter 0.7s var(--ease-out) both;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.22);
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.55rem, 5vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+      animation: heroEnter 0.8s var(--ease-out) 0.08s both;
+    }
+
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      max-width: 520px;
+      margin-bottom: 30px;
+      animation: heroEnter 0.8s var(--ease-out) 0.16s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      animation: heroEnter 0.8s var(--ease-out) 0.24s both;
+    }
+
+    .apk-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      animation: heroEnter 0.8s var(--ease-out) 0.32s both;
+    }
+
+    .apk-meta code {
+      background: var(--surface-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    /* Hero Floating Studio Device Mockup */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      animation: heroEnter 0.9s var(--ease-out) 0.2s both;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      background: #121216;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow:
+        0 34px 70px rgba(17, 17, 19, 0.22),
+        0 2px 8px rgba(17, 17, 19, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--ease-out);
+      animation: floatGentle 6s ease-in-out infinite;
+    }
+
+    .phone-screen {
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .phone-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phone-user img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+
+    .phone-user-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .phone-user-tag {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .phone-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(197, 160, 89, 0.16);
+      color: #876624;
+    }
+
+    .phone-hero-img {
+      width: 100%;
+      aspect-ratio: 4 / 3.3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .phone-footer {
+      padding: 14px 16px 16px;
+    }
+
+    .phone-caption-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .phone-caption-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .phone-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .floating-chip {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: 0 18px 36px rgba(17, 17, 19, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .chip-top {
+      top: 26px;
+      left: -26px;
+      animation: floatChipA 5.2s ease-in-out infinite;
+    }
+
+    .chip-bottom {
+      bottom: 34px;
+      right: -20px;
+      animation: floatChipB 5.8s ease-in-out infinite;
+    }
+
+    .chip-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.85rem;
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 46px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Photo Showcase Cards */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(17, 17, 19, 0.1);
+    }
+
+    .gallery-img-wrap {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-soft);
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s var(--ease-out);
+    }
+
+    .gallery-card:hover .gallery-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .gallery-body {
+      padding: 22px 24px 26px;
+    }
+
+    .gallery-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--azure);
+      margin-bottom: 8px;
+    }
+
+    .gallery-body h3 {
+      font-size: 1.24rem;
+      margin-bottom: 8px;
+    }
+
+    .gallery-body p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* Dark Studio Band (Music + Commissions) */
+    .dark-band {
+      background: var(--dark-bg);
+      color: #ffffff;
+      padding: 92px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dark-band .section-header p {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+
+    .studio-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .track-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .track-cover {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .track-meta h3 {
+      font-size: 1.18rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .track-meta p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 48px;
+      padding: 6px 0;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--gold), rgba(197, 160, 89, 0.35));
+      animation: waveBeat 1.5s ease-in-out infinite;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .feature-tile {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .feature-tile:hover {
+      transform: translateY(-3px);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-tile h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-tile p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Install & Download Banner */
+    .download-card {
+      background: linear-gradient(135deg, #111113 0%, #1d1e26 100%);
+      color: #ffffff;
+      border-radius: 32px;
+      padding: 52px 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 30px 64px rgba(17, 17, 19, 0.16);
+    }
+
+    .download-card h2 {
+      font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+      margin-bottom: 14px;
+    }
+
+    .download-card p {
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 26px;
+      font-size: 1.02rem;
+    }
+
+    .install-steps {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #111113;
+      font-weight: 700;
+      font-size: 0.78rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 32px 24px 44px;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes heroEnter {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes floatChipA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes floatChipB {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(8px); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.22); }
+      50% { box-shadow: 0 0 0 8px rgba(197, 160, 89, 0.08); }
+    }
+
+    @keyframes waveBeat {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .studio-grid,
+      .download-card {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-list {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .chip-top,
+      .chip-bottom {
+        display: none;
+      }
+
+      .download-card {
+        padding: 36px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="#top">
+        <img src="site-images/ic_stage_logo.jpg" alt="Stage logo" />
+        <span>STAGE</span>
+      </a>
+      <div class="nav-links">
+        <a href="#showcase">Showcase</a>
+        <a href="#about">Features</a>
+        <a href="#download">Install</a>
+      </div>
+      <a class="btn btn-primary btn-sm js-apk-link" href="https://github.com/prashantgupta2820/STAGE/releases/latest/download/Stage-debug.apk">
+        Download APK
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>University Creator Portfolio &amp; Commission Studio</span>
+          </div>
+          <h1>
+            Where campus creators share work and take
+            <span class="serif-accent">real commissions.</span>
+          </h1>
+          <p class="hero-sub">
+            Stage brings university sketch artists, musicians, dancers, and makers into one refined studio. Publish artwork or music tracks, connect with fans, and book custom commission work directly.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-azure js-apk-link" id="heroDownloadBtn" href="https://github.com/prashantgupta2820/STAGE/releases/latest/download/Stage-debug.apk">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download for Android</span>
+            </a>
+            <a class="btn btn-outline" href="https://ais-pre-xi6kc5fiateu7gjnrjpdah-981302636231.asia-northeast1.run.app" target="_blank" rel="noopener">
+              Try Live Preview
+            </a>
+          </div>
+          <div class="apk-meta" id="releaseStatusText">
+            <span>Package: <code>Stage-debug.apk</code></span>
+            <span>•</span>
+            <span>Android 7.0+ • Signed &amp; Free</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="floating-chip chip-top">
+            <div class="chip-dot">★</div>
+            <div>
+              <div style="font-size: 0.78rem;">Commissions Open</div>
+              <div style="font-size: 0.72rem; color: #5a5a64;">Starting from $35</div>
+            </div>
+          </div>
+
+          <div class="phone-frame" id="tiltPhone">
+            <div class="phone-screen">
+              <div class="phone-top">
+                <div class="phone-user">
+                  <img src="site-images/img_art_charcoal.jpg" alt="Artist avatar" />
+                  <div>
+                    <div class="phone-user-name">Campus Studio</div>
+                    <div class="phone-user-tag">@maya_atelier • Artist</div>
+                  </div>
+                </div>
+                <span class="phone-badge">Open</span>
+              </div>
+              <img class="phone-hero-img" src="site-images/img_stage_hero.jpg" alt="Stage studio portfolio preview" />
+              <div class="phone-footer">
+                <div class="phone-caption-title">Evening Quad Study &amp; Vinyl Demo</div>
+                <div class="phone-caption-sub">Fine Art • Music • Dance • Custom Campus Work</div>
+                <div class="phone-pill-row">
+                  <span>Order Commission</span>
+                  <span style="color: var(--azure);">Message Artist →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-chip chip-bottom">
+            <div class="chip-dot" style="background: var(--gold); color: #111;">♫</div>
+            <div>
+              <div style="font-size: 0.78rem;">Live Audio Stems</div>
+              <div style="font-size: 0.72rem; color: #5a5a64;">Stream in feed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Gallery Showcase -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Curated Campus Showcase</div>
+          <h2>Built for every discipline across your university.</h2>
+          <p>Creators choose their category—Artist, Music, Dancer, or Other—set their commission status and rate, and showcase their portfolio in an Instagram-style feed.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card reveal">
+            <div class="gallery-img-wrap">
+              <img src="site-images/img_art_charcoal.jpg" alt="Charcoal sketch and fine art showcase" />
+            </div>
+            <div class="gallery-body">
+              <span class="gallery-tag">Artist &amp; Illustration</span>
+              <h3>Sketchbooks to finished commissions</h3>
+              <p>Upload studio paintings, charcoal portraits, and design work directly from your Android gallery with high-clarity previews.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal">
+            <div class="gallery-img-wrap">
+              <img src="site-images/img_music_vinyl.jpg" alt="Music track and vinyl cover art showcase" />
+            </div>
+            <div class="gallery-body">
+              <span class="gallery-tag">Music &amp; Audio</span>
+              <h3>Original tracks with live waveform playback</h3>
+              <p>Publish demos, acoustic stems, and cover art with an interactive player built right into the social feed and profile grid.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal">
+            <div class="gallery-img-wrap">
+              <img src="site-images/img_art_courtyard.jpg" alt="Campus creative studio and performance showcase" />
+            </div>
+            <div class="gallery-body">
+              <span class="gallery-tag">Dancers &amp; Creators</span>
+              <h3>Campus talent ready to collaborate</h3>
+              <p>Discover choreographers, photographers, and custom makers across campus, follow their work, and message them directly.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Studio Band -->
+    <section class="dark-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Inside The Experience</div>
+          <h2>Sound, dialogue, and studio feedback in one place.</h2>
+          <p>Listen to creator tracks, send structured commission briefs, and get instant critique from Stage Studio AI.</p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-card reveal">
+            <div class="track-header">
+              <img class="track-cover" src="site-images/img_music_vinyl.jpg" alt="Track cover" />
+              <div class="track-meta">
+                <h3>Campus Nocturne (Rhodes Stem)</h3>
+                <p>Interactive audio player in Feed &amp; Explore</p>
+              </div>
+            </div>
+            <div class="waveform" id="waveformBars" aria-hidden="true"></div>
+            <p style="color: rgba(255,255,255,0.72); font-size: 0.94rem;">
+              Listeners can double-tap to like, leave timestamped encouragement in comments, and commission custom soundtrack or mixing work straight from the artist's profile.
+            </p>
+          </div>
+
+          <div class="studio-card reveal">
+            <div class="track-header">
+              <img class="track-cover" src="site-images/img_stage_hero.jpg" alt="Commission brief workflow" />
+              <div class="track-meta">
+                <h3>Commission &amp; Messaging Flow</h3>
+                <p>Transparent rates &amp; live status tracking</p>
+              </div>
+            </div>
+            <div style="display: grid; gap: 10px; font-size: 0.9rem; color: rgba(255,255,255,0.82);">
+              <div style="padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.06);">
+                <strong>1. Creator Setup:</strong> Choose Artist, Music, Dancer, or Other—and toggle whether you accept commissions with your starting USD rate.
+              </div>
+              <div style="padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.06);">
+                <strong>2. Order &amp; Chat:</strong> Clients send a project brief, budget, and timeline directly into an active Direct Message thread.
+              </div>
+              <div style="padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.06);">
+                <strong>3. Track Progress:</strong> Update orders cleanly from Requested → Accepted → In Progress → Completed.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Features -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">About Stage</div>
+          <h2>Designed for students who create—and students hiring talent.</h2>
+          <p>Built natively for Android with Jetpack Compose, Google Sign-In, Cloud Firestore sync, and Gemini-powered Studio AI assistance.</p>
+        </div>
+
+        <div class="feature-list">
+          <div class="feature-tile reveal">
+            <div class="feature-icon">🔐</div>
+            <h3>Mandatory Gmail Sign-In</h3>
+            <p>Fast, secure authentication using your Google account so every campus profile, comment, and commission thread stays verified.</p>
+          </div>
+          <div class="feature-tile reveal">
+            <div class="feature-icon">🎨</div>
+            <h3>Custom Creator Onboarding</h3>
+            <p>Set your name, username, profile photo, description, category, and whether you're open for commissions or showcase-only.</p>
+          </div>
+          <div class="feature-tile reveal">
+            <div class="feature-icon">💬</div>
+            <h3>Direct Messaging &amp; Orders</h3>
+            <p>Chat one-on-one with artists and manage live commission requests without leaving the app.</p>
+          </div>
+          <div class="feature-tile reveal">
+            <div class="feature-icon">✨</div>
+            <h3>Stage Studio AI Assistant</h3>
+            <p>Built-in AI coach to help refine artwork descriptions, suggest fair student commission pricing, and give constructive feedback.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="section" id="download" style="padding-top: 20px;">
+      <div class="container">
+        <div class="download-card reveal">
+          <div>
+            <div class="section-kicker" style="color: var(--gold);">Get Stage on Android</div>
+            <h2>Ready to step onto Stage?</h2>
+            <p>Download the latest signed Android APK directly from GitHub Releases and install it on your phone in under a minute.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a class="btn btn-azure js-apk-link" href="https://github.com/prashantgupta2820/STAGE/releases/latest/download/Stage-debug.apk">
+                Download Stage APK
+              </a>
+              <a class="btn btn-outline" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2);" href="https://github.com/prashantgupta2820/STAGE/releases" target="_blank" rel="noopener">
+                All Releases
+              </a>
+            </div>
+          </div>
+
+          <div class="install-steps">
+            <div class="install-step">
+              <span class="step-num">1</span>
+              <span>Tap <strong>Download Stage APK</strong> on your Android phone to download <code>Stage-debug.apk</code>.</span>
+            </div>
+            <div class="install-step">
+              <span class="step-num">2</span>
+              <span>Open the downloaded file and tap <strong>Allow from this source</strong> if Android prompts you.</span>
+            </div>
+            <div class="install-step">
+              <span class="step-num">3</span>
+              <span>Tap <strong>Install</strong>, sign in with Gmail, set up your creator profile, and start sharing.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="site-images/ic_stage_logo.jpg" alt="" style="width: 24px; height: 24px; border-radius: 6px; object-fit: cover;" />
+        <span><strong>STAGE</strong> — Campus Artist Portfolio &amp; Commissions</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/prashantgupta2820/STAGE" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://github.com/prashantgupta2820/STAGE/releases" target="_blank" rel="noopener">APK Releases</a>
+        <a href="https://github.com/prashantgupta2820/STAGE/actions" target="_blank" rel="noopener">Build Status</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Populate animated waveform bars
+    const waveEl = document.getElementById("waveformBars");
+    if (waveEl) {
+      const heights = [28, 48, 72, 42, 86, 64, 92, 54, 38, 78, 96, 60, 44, 82, 68, 36, 74, 90, 52, 64, 84, 46, 70, 38];
+      heights.forEach((pct, idx) => {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = pct + "%";
+        bar.style.animationDelay = (idx * 0.08).toFixed(2) + "s";
+        waveEl.appendChild(bar);
+      });
+    }
+
+    // Scroll reveal animations
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Subtle pointer tilt on hero phone mockup (desktop)
+    const phone = document.getElementById("tiltPhone");
+    if (phone && window.matchMedia("(pointer: fine)").matches) {
+      phone.addEventListener("mousemove", (e) => {
+        const rect = phone.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        phone.style.transform = `perspective(900px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`;
+      });
+      phone.addEventListener("mouseleave", () => {
+        phone.style.transform = "";
+      });
+    }
+
+    // Resolve live APK release asset from GitHub API
+    (async function checkLatestApk() {
+      const statusEl = document.getElementById("releaseStatusText");
+      const apkLinks = document.querySelectorAll(".js-apk-link");
+      try {
+        const res = await fetch("https://api.github.com/repos/prashantgupta2820/STAGE/releases/latest");
+        if (!res.ok) throw new Error("No release yet");
+        const data = await res.json();
+        const apkAsset = (data.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
+        if (apkAsset && apkAsset.browser_download_url) {
+          apkLinks.forEach((a) => {
+            a.href = apkAsset.browser_download_url;
+          });
+          const mb = (apkAsset.size / (1024 * 1024)).toFixed(1);
+          if (statusEl) {
+            statusEl.innerHTML = `<span>Package: <code>${apkAsset.name}</code></span><span>•</span><span>${mb} MB • Ready to install</span>`;
+          }
+          return;
+        }
+        throw new Error("No APK asset attached yet");
+      } catch (_) {
+        // Fallback smoothly to Actions tab until the first release finishes publishing
+        apkLinks.forEach((a) => {
+          a.href = "https://github.com/prashantgupta2820/STAGE/releases";
+        });
+        if (statusEl) {
+          statusEl.innerHTML = `<span>Package: <code>Stage-debug.apk</code></span><span>•</span><span>Available via GitHub Releases &amp; Actions</span>`;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
